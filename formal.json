@@ -1,0 +1,7 @@
+{
+  "time": "O(N^4)",
+  "memory": "O(N^4)",
+  "variable": "N = number of atomic-orbital basis functions",
+  "scope": "Whole-solver bound from dense four-index twoBody input to final electronic energy in ER-iCCSD(T)(3)-MP2(4). All sizes use the same uniform pipeline and fixed thresholds inside solve(): Schwarz screening (pair_thresh=1e-12) and sparse pair gather (k_sig <= 10N) or rank M <= 4N pivoted Cholesky decomposition (O(N^4) worst-case); uniform SP2 initial guess (max 28 iterations, fallback to ssyevd) + residual-guided fp32->fp64 Cholesky-orthogonalized DIIS/Sylvester RHF (max 8 fp32 + 50 fp64 cycles, Gershgorin/Cholesky/dsyevd HOMO-LUMO gap verification) in O(N^4) worst-case; uniform pivoted-Cholesky + Barzilai-Borwein AO-ER (max 12 iterations, gtol=1e-2, dobj_tol=1e-2) or dense Cholesky MO-ER localization + Lanczos/dsyevd Fiedler ordering in O(N^4) worst-case; exact single-window FCI base case (occ<=3 && vir<=3 or m<=3), and sliding-window incremental CCSD(T)(W=3, max 16 iterations, cc_tol=3e-4, DIIS) + banded MP2(kw=4, mo_cut=1e-2) over O(N) O(1)-size active windows.",
+  "source": "https://github.com/ORDE-quantum/er-ifci3-mp2"
+}

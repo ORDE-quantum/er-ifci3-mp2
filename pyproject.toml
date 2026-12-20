@@ -1,0 +1,13 @@
+[project]
+name = "er-ifci3-mp2"
+version = "0.1.0"
+description = "Uniform C++20/Cython O(N^4) ER-iCCSD(T)(3)-MP2(4) solver for QBench Operator Benchmark v2.4"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy==2.5.5",
+    "scipy==1.18.1",
+    "pyscf==2.15.1",
+    "cython==3.3.2",
+    "setuptools",
+]
